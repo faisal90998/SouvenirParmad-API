@@ -1,0 +1,212 @@
+/* Merch Kampus - tema kustom di atas Bootstrap 5.3 */
+:root {
+  --brand: #1f4e9c;
+  --brand-dark: #0f2447;
+  --brand-soft: #e8f0fc;
+  --brand-text: #1f4e9c;
+}
+[data-bs-theme="dark"] {
+  --brand: #4a7fd6;
+  --brand-soft: #16294d;
+  --brand-text: #8db3ee;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -0.01em; }
+
+.text-brand { color: var(--brand-text) !important; }
+.bg-brand-soft { background-color: var(--brand-soft) !important; }
+
+.btn-brand {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #1f4e9c;
+  --bs-btn-border-color: #1f4e9c;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #173f80;
+  --bs-btn-hover-border-color: #173f80;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #12356d;
+  --bs-btn-active-border-color: #12356d;
+  --bs-btn-disabled-bg: #1f4e9c;
+  --bs-btn-disabled-border-color: #1f4e9c;
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+.btn-outline-brand {
+  --bs-btn-color: var(--brand-text);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #1f4e9c;
+  --bs-btn-hover-border-color: #1f4e9c;
+  --bs-btn-active-bg: #173f80;
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+
+/* Navbar */
+.navbar-brand .brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: var(--brand);
+  color: #fff;
+  font-size: 1rem;
+  margin-right: 0.5rem;
+}
+.navbar .nav-link.active { color: var(--brand-text); font-weight: 600; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0f2447 0%, #1f4e9c 100%);
+  color: #fff;
+  border-radius: 0 0 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -6rem;
+  top: -6rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+}
+.hero .lead { color: rgba(255, 255, 255, 0.82); }
+.hero .badge-soft {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 2rem;
+}
+.hero-stat { border-left: 3px solid rgba(255, 255, 255, 0.35); padding-left: 1rem; }
+.hero-stat strong { font-size: 1.75rem; display: block; line-height: 1.1; }
+
+/* Kartu */
+.card-soft {
+  border: 0;
+  border-radius: 1.25rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(15, 36, 71, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+[data-bs-theme="dark"] .card-soft { box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35); }
+a.card-soft:hover, .card-soft.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.9rem 2rem rgba(15, 36, 71, 0.14);
+}
+
+/* Thumbnail produk (tanpa file gambar) */
+.product-thumb {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  border-radius: 1.25rem 1.25rem 0 0;
+  color: #fff;
+  font-weight: 800;
+  font-size: 2.5rem;
+  letter-spacing: 0.06em;
+}
+.product-thumb.sm {
+  width: 3rem;
+  height: 3rem;
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+}
+.product-thumb.lg { border-radius: 1.25rem; font-size: 5rem; }
+.t0 { background: linear-gradient(135deg, #1f4e9c, #4a7fd6); }
+.t1 { background: linear-gradient(135deg, #0f2447, #2f5fb3); }
+.t2 { background: linear-gradient(135deg, #0e7490, #22b8cf); }
+.t3 { background: linear-gradient(135deg, #5b3fa8, #8e6fe0); }
+.t4 { background: linear-gradient(135deg, #b45309, #f59e0b); }
+.t5 { background: linear-gradient(135deg, #0f766e, #34d399); }
+
+.price { font-weight: 800; color: var(--brand-text); }
+
+/* Chip kategori */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid var(--bs-border-color);
+  color: var(--bs-body-color);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: var(--bs-body-bg);
+}
+.chip:hover { border-color: var(--brand); color: var(--brand-text); }
+.chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.category-tile .icon {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.9rem;
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  font-size: 1.4rem;
+}
+
+.section-title { font-weight: 800; }
+.footer-site { background: var(--brand-dark); color: rgba(255, 255, 255, 0.75); }
+.footer-site a { color: rgba(255, 255, 255, 0.75); text-decoration: none; }
+.footer-site a:hover { color: #fff; }
+
+/* Admin */
+.admin-sidebar { width: 16rem; background: var(--brand-dark); color: #fff; }
+.admin-sidebar .brand { font-weight: 800; font-size: 1.15rem; }
+.admin-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 600;
+}
+.admin-sidebar .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.admin-sidebar .nav-link.active { color: #fff; background: var(--brand); }
+.admin-main { background: var(--bs-tertiary-bg); min-height: 100vh; }
+@media (min-width: 992px) {
+  .admin-sidebar { position: fixed; top: 0; bottom: 0; left: 0; }
+  .admin-main { margin-left: 16rem; }
+}
+.stat-card .icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.8rem;
+  font-size: 1.25rem;
+}
+.stat-card .value { font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+.table-admin > :not(caption) > * > * { padding: 0.9rem 1rem; vertical-align: middle; }
+.table-admin thead th {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+  border-bottom-width: 1px;
+}
+
+/* Login */
+.login-wrap {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2447 0%, #1f4e9c 100%);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+/* Styleguide */
+.swatch { height: 4.5rem; border-radius: 0.9rem; }
